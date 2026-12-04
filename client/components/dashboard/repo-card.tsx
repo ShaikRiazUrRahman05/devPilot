@@ -122,6 +122,15 @@ export function RepoCard({ repo }: { repo: Repository }) {
           </div>
         )}
 
+        {repo.indexStatus === "READY" && repo.lastIndexDurationMs != null && (
+          <p className="text-xs text-muted-foreground">
+            Last index: {(repo.lastIndexDurationMs / 1000).toFixed(1)}s
+            {repo.lastIndexMode === "INCREMENTAL" &&
+              ` · incremental, ${repo.filesUnchanged ?? 0} unchanged files skipped`}
+            {repo.filesFailed ? ` · ${repo.filesFailed} skipped` : ""}
+          </p>
+        )}
+
         {isFailed && repo.errorMessage && (
           <IndexErrorAlert message={repo.errorMessage} />
         )}

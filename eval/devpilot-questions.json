@@ -1,0 +1,27 @@
+{
+  "k": 5,
+  "questions": [
+    {"question": "How do users sign in with GitHub and where is the login configured?", "expectedFiles": ["SecurityConfig.java"]},
+    {"question": "Where are GitHub access tokens encrypted before being stored?", "expectedFiles": ["CryptoConfig.java", "UserService.java"]},
+    {"question": "Which origins are allowed to call the API (CORS)?", "expectedFiles": ["CorsConfig.java"]},
+    {"question": "How does the app fetch the list of files in a repository from GitHub?", "expectedFiles": ["GithubApiClient.java"]},
+    {"question": "How is the base64 file content returned by GitHub decoded?", "expectedFiles": ["GithubApiClient.java"]},
+    {"question": "How does indexing avoid hitting GitHub API rate limits?", "expectedFiles": ["GitHubRateLimiter.java"]},
+    {"question": "Which files and folders are skipped during indexing, like node_modules or lock files?", "expectedFiles": ["CodeFileFilter.java"]},
+    {"question": "How is a source file split into chunks with line numbers?", "expectedFiles": ["CodeChunker.java"]},
+    {"question": "How does re-indexing skip files that have not changed?", "expectedFiles": ["IndexingService.java"]},
+    {"question": "What thread pool runs background indexing jobs?", "expectedFiles": ["AppConfig.java"]},
+    {"question": "How are vector search and keyword search results combined?", "expectedFiles": ["RrfFusion.java", "CodeContextRetriever.java"]},
+    {"question": "How many code chunks are retrieved for each question?", "expectedFiles": ["RagSettings.java"]},
+    {"question": "How is the prompt sent to the language model built?", "expectedFiles": ["ChatPromptBuilder.java"]},
+    {"question": "How are answers streamed to the browser token by token?", "expectedFiles": ["ChatStreamHandler.java", "stream-chat.ts"]},
+    {"question": "How are retrieved documents turned into citations?", "expectedFiles": ["CitationMapper.java"]},
+    {"question": "How are API errors converted into JSON error responses?", "expectedFiles": ["GlobalExceptionHandler.java"]},
+    {"question": "What endpoint starts indexing a repository?", "expectedFiles": ["RepoController.java"]},
+    {"question": "Which database table stores a user's repositories and their index status?", "expectedFiles": ["Repository.java"]},
+    {"question": "How does the frontend redirect users who are not logged in?", "expectedFiles": ["proxy.ts"]},
+    {"question": "Where does the frontend read the backend API base URL?", "expectedFiles": ["api.ts"]},
+    {"question": "How is the Postgres database with pgvector started locally?", "expectedFiles": ["docker-compose.yml"]},
+    {"question": "How is retrieval accuracy measured with Hit@k and MRR?", "expectedFiles": ["RetrievalEvaluator.java"]}
+  ]
+}

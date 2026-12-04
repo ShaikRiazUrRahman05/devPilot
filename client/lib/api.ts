@@ -25,6 +25,10 @@ export type Repository = {
   filesTotal: number;
   filesProcessed: number;
   errorMessage: string | null;
+  filesUnchanged?: number | null;
+  filesFailed?: number | null;
+  lastIndexMode?: "FULL" | "INCREMENTAL" | null;
+  lastIndexDurationMs?: number | null;
 };
 
 export type IndexStatusResponse = {
@@ -35,6 +39,10 @@ export type IndexStatusResponse = {
   chunkCount: number;
   indexedAt: string | null;
   errorMessage: string | null;
+  filesUnchanged?: number | null;
+  filesFailed?: number | null;
+  lastIndexMode?: "FULL" | "INCREMENTAL" | null;
+  lastIndexDurationMs?: number | null;
 };
 
 export type ChatSession = {
@@ -70,7 +78,10 @@ export class ApiError extends Error {
 }
 
 export function getApiBaseUrl() {
-  return process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+  // "/" means same origin: in production Next.js proxies /api and OAuth routes to the backend
+  // (see next.config.ts). Locally it defaults to the Spring Boot server.
+  const base = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+  return base.replace(/\/+$/, "");
 }
 
 export function getGithubLoginUrl() {
@@ -120,8 +131,10 @@ export const api = {
   listRepos: (refresh = true) =>
     apiFetch<Repository[]>(`/api/repos?refresh=${refresh}`),
   getRepo: (id: string) => apiFetch<Repository>(`/api/repos/${id}`),
-  startIndex: (id: string) =>
-    apiFetch<Repository>(`/api/repos/${id}/index`, { method: "POST" }),
+  startIndex: (id: string, full = false) =>
+    apiFetch<Repository>(`/api/repos/${id}/index${full ? "?full=true" : ""}`, {
+      method: "POST",
+    }),
   indexStatus: (id: string) =>
     apiFetch<IndexStatusResponse>(`/api/repos/${id}/status`),
    createSession: (repositoryId: string, title?: string) =>

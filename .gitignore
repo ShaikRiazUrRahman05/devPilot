@@ -1,1 +1,7 @@
-backend/src/main/resources/application.properties
+
+# local secrets
+.env
+*.env.local
+backend/src/main/resources/application-local.properties
+
+__pycache__/

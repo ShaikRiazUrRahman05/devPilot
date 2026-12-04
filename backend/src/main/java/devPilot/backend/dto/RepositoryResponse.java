@@ -23,5 +23,9 @@ public record RepositoryResponse(
         int chunkCount,
         int filesTotal,
         int filesProcessed,
-        String errorMessage) {
+        String errorMessage,
+        Integer filesUnchanged,
+        Integer filesFailed,
+        String lastIndexMode,
+        Long lastIndexDurationMs) {
 }

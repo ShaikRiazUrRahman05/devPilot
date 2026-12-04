@@ -81,6 +81,18 @@ public class Repository {
     @Builder.Default
     private int filesProcessed = 0;
 
+    @Column(name = "files_unchanged")
+    private Integer filesUnchanged;
+
+    @Column(name = "files_failed")
+    private Integer filesFailed;
+
+    @Column(name = "last_index_mode", length = 20)
+    private String lastIndexMode;
+
+    @Column(name = "last_index_duration_ms")
+    private Long lastIndexDurationMs;
+
     @Column(name = "error_message", columnDefinition = "TEXT")
     private String errorMessage;
 

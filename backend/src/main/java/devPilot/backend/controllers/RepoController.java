@@ -1,5 +1,12 @@
 package devPilot.backend.controllers;
 
+import devPilot.backend.dto.RetrievalEvalRequest;
+import devPilot.backend.dto.RetrievalEvalResponse;
+import devPilot.backend.entity.IndexStatus;
+import devPilot.backend.exceptions.BadRequestException;
+import devPilot.backend.services.eval.RetrievalEvaluator;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,6 +36,7 @@ public class RepoController {
     private final RepoService repoService;
 
     private final IndexingService indexingService;
+    private final RetrievalEvaluator retrievalEvaluator;
 
     @GetMapping
     public List<RepositoryResponse> list(
@@ -47,11 +55,26 @@ public class RepoController {
     }
 
     @PostMapping("/{id}/index")
-    public ResponseEntity<RepositoryResponse> index(@PathVariable UUID id) {
+    public ResponseEntity<RepositoryResponse> index(
+            @PathVariable UUID id,
+            @RequestParam(name = "full", defaultValue = "false") boolean full) {
         UUID userId = currentUser.require().getId();
         Repository repo = indexingService.startIndexing(id, userId);
-        indexingService.indexAsync(id, userId);
+        indexingService.indexAsync(id, userId, full);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(repoService.toResponse(repo));
+    }
+
+    /** Benchmarks retrieval on a labelled question set (vector-only vs hybrid). */
+    @PostMapping("/{id}/retrieval-eval")
+    public RetrievalEvalResponse evaluateRetrieval(
+            @PathVariable UUID id,
+            @Valid @RequestBody RetrievalEvalRequest request) {
+        UUID userId = currentUser.require().getId();
+        Repository repo = repoService.requireOwned(id, userId);
+        if (repo.getIndexStatus() != IndexStatus.READY) {
+            throw new BadRequestException("Index the repository before evaluating retrieval");
+        }
+        return retrievalEvaluator.evaluate(id, request);
     }
 
     @GetMapping("/{id}/status")

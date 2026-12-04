@@ -96,7 +96,11 @@ public class RepoService {
                 repo.getFilesProcessed(),
                 repo.getChunkCount(),
                 repo.getIndexedAt(),
-                repo.getErrorMessage());
+                repo.getErrorMessage(),
+                repo.getFilesUnchanged(),
+                repo.getFilesFailed(),
+                repo.getLastIndexMode(),
+                repo.getLastIndexDurationMs());
     }
 
      public RepositoryResponse toResponse(Repository repo) {
@@ -116,7 +120,11 @@ public class RepoService {
                 repo.getChunkCount(),
                 repo.getFilesTotal(),
                 repo.getFilesProcessed(),
-                repo.getErrorMessage());
+                repo.getErrorMessage(),
+                repo.getFilesUnchanged(),
+                repo.getFilesFailed(),
+                repo.getLastIndexMode(),
+                repo.getLastIndexDurationMs());
     }
 
     private static Long toLong(Object value) {

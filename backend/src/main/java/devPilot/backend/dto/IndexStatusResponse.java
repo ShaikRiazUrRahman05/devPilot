@@ -12,5 +12,9 @@ public record IndexStatusResponse(
         int filesProcessed,
         int chunkCount,
         Instant indexedAt,
-        String errorMessage) {
+        String errorMessage,
+        Integer filesUnchanged,
+        Integer filesFailed,
+        String lastIndexMode,
+        Long lastIndexDurationMs) {
 }
